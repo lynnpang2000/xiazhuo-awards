@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>2026一级市场下桌行为大赏</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: #1a0a0a;
+    background: #0a0a0a;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -31,368 +31,125 @@
     --gold: #d4af37;
     --gold-light: #f0d78c;
     --gold-dark: #b8860b;
-    --gold-soft: rgba(212, 175, 55, 0.6);
-    --gold-faint: rgba(212, 175, 55, 0.12);
-    --text-light: #fff1c9;
-    --text-soft: #e8d9b0;
     --seal-red: #e63946;
-    --seal-red-soft: rgba(230, 57, 70, 0.1);
   }
 
-  /* ========== 红金主题（投资人赛道 + 封面） ========== */
-  .card.red-gold {
-    background: linear-gradient(180deg, #8b0000 0%, #6b0000 40%, #5c0000 70%, #4a0000 100%);
+  /* ================================================ */
+  /* 封面：红黑斜切撞色 */
+  /* ================================================ */
+  .card.cover {
+    background: #0a0f1a;
   }
-  .card.red-gold::before {
+  .card.cover::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: 
-      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
-    pointer-events: none;
+    top: 0; left: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, #8b0000 0%, #6b0000 100%);
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+    z-index: 1;
   }
-
-  /* ========== 黑金科技主题（AI Startup 赛道） ========== */
-  .card.black-gold {
-    background: linear-gradient(180deg, #0a0f1a 0%, #0d1424 40%, #0f1a2e 70%, #060a12 100%);
-  }
-  .card.black-gold::before {
+  .card.cover::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
     background-image: 
       linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
-      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
-    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
-    pointer-events: none;
-  }
-
-  /* 装饰边框 */
-  .border-inner {
-    position: absolute;
-    top: calc(var(--w) * 0.025);
-    left: calc(var(--w) * 0.025);
-    right: calc(var(--w) * 0.025);
-    bottom: calc(var(--w) * 0.025);
-    border: 1px solid var(--gold-faint);
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .border-corner {
-    position: absolute;
-    width: calc(var(--w) * 0.037);
-    height: calc(var(--w) * 0.037);
-    border: 2px solid var(--gold);
-    z-index: 3;
-  }
-  .border-corner.tl { top: calc(var(--w) * 0.018); left: calc(var(--w) * 0.018); border-right: none; border-bottom: none; }
-  .border-corner.tr { top: calc(var(--w) * 0.018); right: calc(var(--w) * 0.018); border-left: none; border-bottom: none; }
-  .border-corner.bl { bottom: calc(var(--w) * 0.018); left: calc(var(--w) * 0.018); border-right: none; border-top: none; }
-  .border-corner.br { bottom: calc(var(--w) * 0.018); right: calc(var(--w) * 0.018); border-left: none; border-top: none; }
-
-  .content {
-    position: relative;
+      linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
     z-index: 1;
-    padding: calc(var(--w) * 0.06) calc(var(--w) * 0.075) calc(var(--w) * 0.08);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
     height: 100%;
+    padding: calc(var(--w) * 0.08) calc(var(--w) * 0.07);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
   }
-
-  /* ========== 封面 ========== */
-  .cover .content {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-top: calc(var(--w) * 0.08);
-  }
-
-  .cover-tag {
-    color: var(--gold-soft);
-    font-size: calc(var(--w) * 0.02);
-    letter-spacing: calc(var(--w) * 0.012);
+  .cover-top-tag {
+    color: var(--gold);
+    font-size: calc(var(--w) * 0.018);
+    letter-spacing: calc(var(--w) * 0.015);
     font-weight: 300;
-    margin-bottom: calc(var(--w) * 0.02);
     font-family: 'Noto Serif SC', serif;
+    opacity: 0.7;
   }
-
-  .cover-laurel {
+  .cover-main {
+    flex: 1;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    gap: calc(var(--w) * 0.03);
+  }
+  .cover-title-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: calc(var(--w) * 0.09);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 3px 15px rgba(212, 175, 55, 0.3);
+    letter-spacing: calc(var(--w) * 0.008);
+    line-height: 1.15;
     margin-bottom: calc(var(--w) * 0.03);
   }
-  .cover-laurel svg {
-    width: calc(var(--w) * 0.08);
-    height: calc(var(--w) * 0.08);
-    fill: var(--gold);
-    opacity: 0.8;
+  .cover-title-zh span {
+    display: block;
   }
-  .cover-laurel .center-diamond {
-    width: calc(var(--w) * 0.025);
-    height: calc(var(--w) * 0.025);
-    fill: var(--gold);
-  }
-
-  .cover-title {
-    font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.085);
-    font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.25);
-    letter-spacing: calc(var(--w) * 0.01);
-    line-height: 1.2;
-    margin-bottom: calc(var(--w) * 0.025);
-  }
-
-  .cover-subtitle {
-    color: var(--gold-soft);
-    font-size: calc(var(--w) * 0.026);
-    letter-spacing: calc(var(--w) * 0.01);
-    margin-bottom: calc(var(--w) * 0.04);
-    font-weight: 300;
-    font-family: 'Noto Serif SC', serif;
-  }
-
-  .cover-divider {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--w) * 0.02);
-    margin-bottom: calc(var(--w) * 0.04);
-  }
-  .cover-divider .line {
-    width: calc(var(--w) * 0.2);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .cover-divider svg {
-    width: calc(var(--w) * 0.025);
-    height: calc(var(--w) * 0.025);
-    fill: var(--gold);
-  }
-
-  .cover-desc {
-    color: var(--text-light);
-    font-size: calc(var(--w) * 0.026);
-    letter-spacing: calc(var(--w) * 0.008);
-    line-height: 2.2;
-    margin-bottom: calc(var(--w) * 0.07);
-    font-family: 'Noto Serif SC', serif;
-  }
-
-  .cover-issuer {
-    color: var(--gold-soft);
-    font-size: calc(var(--w) * 0.018);
-    letter-spacing: calc(var(--w) * 0.008);
-    margin-bottom: calc(var(--w) * 0.01);
-    font-family: 'Noto Serif SC', serif;
-  }
-
-  .cover-year {
-    font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.014);
-    color: var(--gold-faint);
-    letter-spacing: calc(var(--w) * 0.01);
-  }
-
-  .cover-seal {
-    position: absolute;
-    bottom: calc(var(--w) * 0.1);
-    right: calc(var(--w) * 0.07);
-    width: calc(var(--w) * 0.16);
-    height: calc(var(--w) * 0.16);
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    transform: rotate(-12deg);
-    opacity: 0.6;
-    font-family: 'Noto Serif SC', serif;
-    line-height: 1.5;
-    text-align: center;
-    padding: calc(var(--w) * 0.015);
-  }
-  .cover-seal .seal-year {
-    font-size: calc(var(--w) * 0.015);
-    letter-spacing: calc(var(--w) * 0.003);
-    font-weight: 300;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-    padding-bottom: calc(var(--w) * 0.008);
-    margin-bottom: calc(var(--w) * 0.006);
-  }
-  .cover-seal .seal-text {
-    font-size: calc(var(--w) * 0.016);
-    font-weight: 700;
-    letter-spacing: calc(var(--w) * 0.002);
-  }
-
-  .cover-disclaimer {
-    position: absolute;
-    bottom: calc(var(--w) * 0.05);
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: rgba(212, 175, 55, 0.35);
-    font-size: calc(var(--w) * 0.013);
-    letter-spacing: calc(var(--w) * 0.003);
-  }
-
-  /* ========== 单奖卡片 ========== */
-  .award-card .content {
-    padding: calc(var(--w) * 0.055) calc(var(--w) * 0.075) calc(var(--w) * 0.07);
-  }
-
-  /* 眉题式赛道标签 */
-  .track-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--w) * 0.02);
-    margin-bottom: calc(var(--w) * 0.05);
-    color: var(--gold);
+  .cover-sub {
+    color: rgba(255, 255, 255, 0.5);
     font-size: calc(var(--w) * 0.022);
-    letter-spacing: calc(var(--w) * 0.012);
-    font-weight: 400;
-    font-family: 'Noto Serif SC', serif;
-    text-transform: none;
+    letter-spacing: calc(var(--w) * 0.005);
+    margin-bottom: calc(var(--w) * 0.05);
   }
-  .track-badge .badge-line {
-    width: calc(var(--w) * 0.15);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity: 0.5;
-  }
-
-  /* 奖杯图标区 */
-  .award-icon {
-    text-align: center;
-    margin-bottom: calc(var(--w) * 0.02);
-  }
-  .award-icon svg {
-    width: calc(var(--w) * 0.09);
-    height: calc(var(--w) * 0.09);
-    fill: var(--gold);
-    filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.2));
-  }
-  .award-icon .rank-num {
-    font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.016);
-    font-weight: 700;
-    fill: #4a0000;
-  }
-  .card.black-gold .award-icon .rank-num {
-    fill: #0a0f1a;
-  }
-
-  .award-name {
-    font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.052);
-    font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
-    letter-spacing: calc(var(--w) * 0.006);
-    line-height: 1.35;
-    text-align: center;
-    margin-bottom: calc(var(--w) * 0.035);
-  }
-
-  /* 颁奖词区域 */
-  .award-citation {
-    flex: 1;
-    position: relative;
-    padding: calc(var(--w) * 0.04) calc(var(--w) * 0.035);
-    background: var(--gold-faint);
-    border: 1px solid var(--gold-faint);
+  .cover-tracks {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-radius: 2px;
+    gap: calc(var(--w) * 0.04);
+    margin-bottom: calc(var(--w) * 0.05);
   }
-
-  .card.black-gold .award-citation {
-    background: rgba(212, 175, 55, 0.05);
-    border: 1px solid rgba(212, 175, 55, 0.1);
-  }
-
-  /* 左右麦穗装饰 */
-  .award-citation::before,
-  .award-citation::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: calc(var(--w) * 0.02);
-    height: calc(var(--w) * 0.25);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100'%3E%3Cpath d='M10 5 C15 15, 18 30, 16 50 C14 70, 12 85, 10 95 C8 85, 6 70, 4 50 C2 30, 5 15, 10 5Z' fill='%23d4af37' opacity='0.15'/%3E%3C/svg%3E") center/contain no-repeat;
-    pointer-events: none;
-  }
-  .award-citation::before { left: calc(var(--w) * 0.008); }
-  .award-citation::after { right: calc(var(--w) * 0.008); transform: translateY(-50%) scaleX(-1); }
-
-  .citation-text {
-    color: var(--text-soft);
-    font-size: calc(var(--w) * 0.03);
-    line-height: 1.85;
-    letter-spacing: calc(var(--w) * 0.001);
-    text-align: justify;
-  }
-
-  /* 下桌印章 */
-  .verdict {
-    margin-top: calc(var(--w) * 0.035);
+  .track-badge-big {
+    flex: 1;
+    padding: calc(var(--w) * 0.025) calc(var(--w) * 0.03);
+    border: 1px solid var(--gold);
     text-align: center;
-  }
-
-  .verdict-box {
-    display: inline-block;
-    padding: calc(var(--w) * 0.01) calc(var(--w) * 0.035);
-    background: var(--seal-red-soft);
-    border: 2px solid var(--seal-red);
-    border-radius: 0;
-    box-shadow: none;
-    transform: rotate(-2deg);
-    position: relative;
-  }
-
-  .card.black-gold .verdict-box {
-    background: rgba(230, 57, 70, 0.08);
-  }
-
-  .verdict-text {
     font-family: 'Noto Serif SC', serif;
-    color: var(--seal-red);
-    font-size: calc(var(--w) * 0.03);
-    font-weight: 900;
-    letter-spacing: calc(var(--w) * 0.015);
+    color: var(--gold);
   }
-
-  /* 底部 */
-  .card-footer {
-    margin-top: calc(var(--w) * 0.035);
+  .track-badge-big .tb-label {
+    font-size: calc(var(--w) * 0.013);
+    letter-spacing: calc(var(--w) * 0.005);
+    opacity: 0.6;
+    margin-bottom: calc(var(--w) * 0.01);
+    text-transform: uppercase;
+  }
+  .track-badge-big .tb-name {
+    font-size: calc(var(--w) * 0.026);
+    font-weight: 700;
+    letter-spacing: calc(var(--w) * 0.003);
+  }
+  .cover-desc {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: calc(var(--w) * 0.022);
+    letter-spacing: calc(var(--w) * 0.005);
+    line-height: 2;
+  }
+  .cover-bottom {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
   }
-
-  .footer-issuer {
-    color: var(--gold-soft);
-    font-size: calc(var(--w) * 0.015);
-    letter-spacing: calc(var(--w) * 0.004);
+  .cover-issuer {
+    color: var(--gold);
+    font-size: calc(var(--w) * 0.016);
+    letter-spacing: calc(var(--w) * 0.005);
     font-family: 'Noto Serif SC', serif;
-    opacity: 0.7;
+    opacity: 0.6;
   }
-
-  .footer-seal {
-    width: calc(var(--w) * 0.11);
-    height: calc(var(--w) * 0.11);
+  .cover-seal-round {
+    width: calc(var(--w) * 0.14);
+    height: calc(var(--w) * 0.14);
     border: 1.5px solid var(--gold);
     border-radius: 50%;
     display: flex;
@@ -400,477 +157,770 @@
     align-items: center;
     justify-content: center;
     color: var(--gold);
-    font-size: calc(var(--w) * 0.013);
-    font-weight: 700;
-    letter-spacing: 1px;
     transform: rotate(-10deg);
-    opacity: 0.45;
+    opacity: 0.5;
     font-family: 'Noto Serif SC', serif;
     line-height: 1.5;
     text-align: center;
   }
-
-  .card-disclaimer {
+  .cover-seal-round .sr-year {
+    font-size: calc(var(--w) * 0.013);
+    font-weight: 300;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: calc(var(--w) * 0.006);
+    margin-bottom: calc(var(--w) * 0.005);
+  }
+  .cover-seal-round .sr-text {
+    font-size: calc(var(--w) * 0.014);
+    font-weight: 700;
+  }
+  .cover-disclaimer {
     position: absolute;
     bottom: calc(var(--w) * 0.035);
     left: 0;
     right: 0;
     text-align: center;
-    color: rgba(212, 175, 55, 0.3);
-    font-size: calc(var(--w) * 0.012);
+    color: rgba(212, 175, 55, 0.25);
+    font-size: calc(var(--w) * 0.011);
     letter-spacing: calc(var(--w) * 0.002);
+    z-index: 3;
+  }
+
+  /* ================================================ */
+  /* 投资人赛道：红金居中喜报风 */
+  /* ================================================ */
+  .card.investor {
+    background: linear-gradient(180deg, #8b0000 0%, #6b0000 50%, #5c0000 100%);
+  }
+  .card.investor::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* 装饰边框 */
+  .investor-border {
+    position: absolute;
+    top: calc(var(--w) * 0.02);
+    left: calc(var(--w) * 0.02);
+    right: calc(var(--w) * 0.02);
+    bottom: calc(var(--w) * 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .investor-border-inner {
+    position: absolute;
+    top: calc(var(--w) * 0.03);
+    left: calc(var(--w) * 0.03);
+    right: calc(var(--w) * 0.03);
+    bottom: calc(var(--w) * 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .investor-content {
+    position: relative;
+    z-index: 3;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部绶带横幅 */
+  .investor-ribbon {
+    position: relative;
+    width: 100%;
+    padding-top: calc(var(--w) * 0.06);
+    padding-bottom: calc(var(--w) * 0.025);
+    text-align: center;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.02) 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .investor-ribbon::before,
+  .investor-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: calc(var(--w) * 0.08);
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1));
+  }
+  .investor-ribbon::before {
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+  }
+  .investor-ribbon::after {
+    right: 0;
+    background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.1));
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .ribbon-track {
+    font-family: 'Noto Serif SC', serif;
+    color: var(--gold);
+    font-size: calc(var(--w) * 0.032);
+    font-weight: 700;
+    letter-spacing: calc(var(--w) * 0.01);
+    margin-bottom: calc(var(--w) * 0.008);
+  }
+  .ribbon-track .top-num {
+    font-size: calc(var(--w) * 0.042);
+    font-weight: 900;
+    margin: 0 calc(var(--w) * 0.015);
+  }
+  .ribbon-sub {
+    color: rgba(212, 175, 55, 0.5);
+    font-size: calc(var(--w) * 0.016);
+    letter-spacing: calc(var(--w) * 0.01);
+    font-family: 'Noto Serif SC', serif;
+    text-transform: uppercase;
+  }
+
+  /* 奖杯区 */
+  .investor-trophy {
+    text-align: center;
+    padding: calc(var(--w) * 0.045) 0 calc(var(--w) * 0.025);
+  }
+  .investor-trophy svg {
+    width: calc(var(--w) * 0.1);
+    height: calc(var(--w) * 0.1);
+    fill: var(--gold);
+    filter: drop-shadow(0 3px 8px rgba(212, 175, 55, 0.25));
+  }
+
+  /* 奖项名称 */
+  .investor-award-name {
+    text-align: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: calc(var(--w) * 0.06);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    letter-spacing: calc(var(--w) * 0.006);
+    line-height: 1.3;
+    padding: 0 calc(var(--w) * 0.08);
+    margin-bottom: calc(var(--w) * 0.04);
+  }
+
+  /* 颁奖词正文 */
+  .investor-citation-wrap {
+    flex: 1;
+    padding: 0 calc(var(--w) * 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .investor-citation {
+    position: relative;
+    padding: calc(var(--w) * 0.05) calc(var(--w) * 0.055);
+    background: rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  .investor-citation::before,
+  .investor-citation::after {
+    content: '';
+    position: absolute;
+    width: calc(var(--w) * 0.018);
+    height: calc(var(--w) * 0.018);
+    border: 1.5px solid var(--gold);
+  }
+  .investor-citation::before {
+    top: -1px; left: -1px;
+    border-right: none; border-bottom: none;
+  }
+  .investor-citation::after {
+    bottom: -1px; right: -1px;
+    border-left: none; border-top: none;
+  }
+  .investor-citation p {
+    color: #ffecc9;
+    font-size: calc(var(--w) * 0.033);
+    line-height: 1.9;
+    letter-spacing: calc(var(--w) * 0.001);
+    text-align: justify;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 400;
+  }
+
+  /* 印章 */
+  .investor-verdict {
+    padding: calc(var(--w) * 0.045) 0 calc(var(--w) * 0.02);
+    text-align: center;
+  }
+  .investor-seal {
+    display: inline-block;
+    padding: calc(var(--w) * 0.012) calc(var(--w) * 0.045);
+    border: 2px solid var(--seal-red);
+    color: var(--seal-red);
+    font-family: 'Noto Serif SC', serif;
+    font-size: calc(var(--w) * 0.032);
+    font-weight: 900;
+    letter-spacing: calc(var(--w) * 0.018);
+    transform: rotate(-2deg);
+    background: rgba(230, 57, 70, 0.06);
+  }
+
+  /* 底部 */
+  .investor-footer {
+    padding: 0 calc(var(--w) * 0.08) calc(var(--w) * 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .investor-footer-text {
+    color: rgba(212, 175, 55, 0.4);
+    font-size: calc(var(--w) * 0.016);
+    letter-spacing: calc(var(--w) * 0.004);
+    font-family: 'Noto Serif SC', serif;
+  }
+  .investor-footer-seal {
+    width: calc(var(--w) * 0.1);
+    height: calc(var(--w) * 0.1);
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Noto Serif SC', serif;
+    font-size: calc(var(--w) * 0.012);
+    font-weight: 700;
+    transform: rotate(-8deg);
+    opacity: 0.4;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .card-disclaimer-investor {
+    position: absolute;
+    bottom: calc(var(--w) * 0.028);
+    left: 0; right: 0;
+    text-align: center;
+    color: rgba(212, 175, 55, 0.25);
+    font-size: calc(var(--w) * 0.011);
+    letter-spacing: calc(var(--w) * 0.002);
+    z-index: 4;
+  }
+
+  /* ================================================ */
+  /* AI Startup 赛道：黑金左对齐科技峰会风 */
+  /* ================================================ */
+  .card.ai {
+    background: linear-gradient(160deg, #0b1020 0%, #121a2e 40%, #0f1a2e 70%, #070c18 100%);
+  }
+  .card.ai::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+      radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.06) 0%, transparent 40%);
+    background-size: 35px 35px, 35px 35px, 100% 100%;
+    pointer-events: none;
+  }
+
+  .ai-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding: calc(var(--w) * 0.07) calc(var(--w) * 0.075) calc(var(--w) * 0.065);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部顶栏 */
+  .ai-header {
+    display: flex;
+    align-items: flex-end;
+    gap: calc(var(--w) * 0.03);
+    margin-bottom: calc(var(--w) * 0.06);
+    padding-bottom: calc(var(--w) * 0.03);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  .ai-rank-num {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: calc(var(--w) * 0.14);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 0.85;
+    letter-spacing: -calc(var(--w) * 0.005);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+  }
+  .ai-header-text {
+    padding-bottom: calc(var(--w) * 0.008);
+  }
+  .ai-track-en {
+    color: rgba(212, 175, 55, 0.4);
+    font-size: calc(var(--w) * 0.015);
+    letter-spacing: calc(var(--w) * 0.015);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: calc(var(--w) * 0.008);
+  }
+  .ai-track-name {
+    color: var(--gold);
+    font-size: calc(var(--w) * 0.03);
+    font-weight: 700;
+    letter-spacing: calc(var(--w) * 0.008);
+  }
+
+  /* 奖项名称 */
+  .ai-award-name {
+    color: #fff;
+    font-size: calc(var(--w) * 0.05);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: calc(var(--w) * 0.003);
+    margin-bottom: calc(var(--w) * 0.05);
+  }
+  .ai-award-name .ai-label {
+    display: block;
+    color: var(--gold);
+    font-size: calc(var(--w) * 0.022);
+    font-weight: 500;
+    letter-spacing: calc(var(--w) * 0.01);
+    margin-bottom: calc(var(--w) * 0.015);
+    text-transform: uppercase;
+  }
+
+  /* 正文 */
+  .ai-citation {
+    flex: 1;
+    border-left: 2px solid var(--gold);
+    padding-left: calc(var(--w) * 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ai-citation p {
+    color: #d0d8e8;
+    font-size: calc(var(--w) * 0.032);
+    line-height: 1.85;
+    letter-spacing: calc(var(--w) * 0.001);
+    font-weight: 400;
+  }
+
+  /* 底部警告标签 */
+  .ai-verdict {
+    margin-top: calc(var(--w) * 0.05);
+  }
+  .ai-verdict-tag {
+    display: inline-block;
+    padding: calc(var(--w) * 0.018) calc(var(--w) * 0.04);
+    background: var(--seal-red);
+    color: #fff;
+    font-size: calc(var(--w) * 0.028);
+    font-weight: 800;
+    letter-spacing: calc(var(--w) * 0.01);
+  }
+
+  /* AI底部 */
+  .ai-footer {
+    margin-top: calc(var(--w) * 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: calc(var(--w) * 0.03);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  .ai-footer-text {
+    color: rgba(212, 175, 55, 0.35);
+    font-size: calc(var(--w) * 0.014);
+    letter-spacing: calc(var(--w) * 0.005);
+    font-weight: 400;
+  }
+  .ai-footer-badge {
+    color: rgba(212, 175, 55, 0.5);
+    font-size: calc(var(--w) * 0.014);
+    font-weight: 500;
+    letter-spacing: calc(var(--w) * 0.008);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: calc(var(--w) * 0.006) calc(var(--w) * 0.02);
+  }
+
+  .card-disclaimer-ai {
+    position: absolute;
+    bottom: calc(var(--w) * 0.028);
+    left: 0; right: 0;
+    text-align: center;
+    color: rgba(212, 175, 55, 0.2);
+    font-size: calc(var(--w) * 0.01);
+    letter-spacing: calc(var(--w) * 0.002);
+    z-index: 4;
   }
 </style>
 </head>
 <body>
 
-  <!-- 奖杯SVG定义 -->
+  <!-- SVG 图标库 -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <!-- 1号奖杯 -->
+      <!-- 1号金杯 -->
       <symbol id="trophy-1" viewBox="0 0 100 100">
         <path d="M50 5 L50 20 M30 20 L70 20 L68 55 Q68 75 50 80 Q32 75 32 55 L30 20 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M30 25 L15 25 Q10 25 12 40 Q14 55 30 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M70 25 L85 25 Q90 25 88 40 Q86 55 70 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <rect x="38" y="80" width="24" height="5" rx="1" fill="#d4af37"/>
         <rect x="35" y="85" width="30" height="8" rx="1" fill="#d4af37"/>
-        <text x="50" y="52" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#d4af37">1</text>
       </symbol>
-      <!-- 2号奖杯 -->
+      <!-- 2号银杯 -->
       <symbol id="trophy-2" viewBox="0 0 100 100">
         <path d="M50 5 L50 20 M30 20 L70 20 L68 55 Q68 75 50 80 Q32 75 32 55 L30 20 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M30 25 L15 25 Q10 25 12 40 Q14 55 30 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M70 25 L85 25 Q90 25 88 40 Q86 55 70 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <rect x="38" y="80" width="24" height="5" rx="1" fill="#d4af37"/>
         <rect x="35" y="85" width="30" height="8" rx="1" fill="#d4af37"/>
-        <text x="50" y="52" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#d4af37">2</text>
       </symbol>
-      <!-- 3号奖杯 -->
+      <!-- 3号铜杯 -->
       <symbol id="trophy-3" viewBox="0 0 100 100">
         <path d="M50 5 L50 20 M30 20 L70 20 L68 55 Q68 75 50 80 Q32 75 32 55 L30 20 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M30 25 L15 25 Q10 25 12 40 Q14 55 30 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <path d="M70 25 L85 25 Q90 25 88 40 Q86 55 70 55" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <rect x="38" y="80" width="24" height="5" rx="1" fill="#d4af37"/>
         <rect x="35" y="85" width="30" height="8" rx="1" fill="#d4af37"/>
-        <text x="50" y="52" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#d4af37">3</text>
       </symbol>
-      <!-- 奖章（4-5名） -->
+      <!-- 4号奖章 -->
       <symbol id="medal-4" viewBox="0 0 100 100">
         <circle cx="50" cy="45" r="30" fill="none" stroke="#d4af37" stroke-width="2.5"/>
-        <circle cx="50" cy="45" r="24" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
+        <circle cx="50" cy="45" r="22" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
         <path d="M35 70 L30 95 L50 85 L70 95 L65 70" fill="none" stroke="#d4af37" stroke-width="2"/>
-        <text x="50" y="52" text-anchor="middle" font-family="serif" font-size="22" font-weight="bold" fill="#d4af37">4</text>
       </symbol>
+      <!-- 5号奖章 -->
       <symbol id="medal-5" viewBox="0 0 100 100">
         <circle cx="50" cy="45" r="30" fill="none" stroke="#d4af37" stroke-width="2.5"/>
-        <circle cx="50" cy="45" r="24" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
+        <circle cx="50" cy="45" r="22" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
         <path d="M35 70 L30 95 L50 85 L70 95 L65 70" fill="none" stroke="#d4af37" stroke-width="2"/>
-        <text x="50" y="52" text-anchor="middle" font-family="serif" font-size="22" font-weight="bold" fill="#d4af37">5</text>
-      </symbol>
-      <!-- 菱形 -->
-      <symbol id="diamond" viewBox="0 0 24 24">
-        <polygon points="12,2 22,12 12,22 2,12" fill="#d4af37"/>
-      </symbol>
-      <!-- 麦穗左 -->
-      <symbol id="laurel-left" viewBox="0 0 40 60">
-        <path d="M20 5 C30 15, 35 30, 30 45 C25 55, 20 58, 20 58 C20 58, 15 55, 10 45 C5 30, 10 15, 20 5Z" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-        <ellipse cx="25" cy="15" rx="6" ry="3" transform="rotate(-30 25 15)" fill="#d4af37" opacity="0.6"/>
-        <ellipse cx="28" cy="25" rx="6" ry="3" transform="rotate(-20 28 25)" fill="#d4af37" opacity="0.6"/>
-        <ellipse cx="29" cy="35" rx="6" ry="3" transform="rotate(-10 29 35)" fill="#d4af37" opacity="0.6"/>
-        <ellipse cx="27" cy="45" rx="5" ry="2.5" transform="rotate(10 27 45)" fill="#d4af37" opacity="0.5"/>
-        <ellipse cx="15" cy="18" rx="5" ry="2.5" transform="rotate(30 15 18)" fill="#d4af37" opacity="0.5"/>
-        <ellipse cx="12" cy="28" rx="5" ry="2.5" transform="rotate(20 12 28)" fill="#d4af37" opacity="0.5"/>
-        <ellipse cx="11" cy="38" rx="5" ry="2.5" transform="rotate(10 11 38)" fill="#d4af37" opacity="0.4"/>
       </symbol>
     </defs>
   </svg>
 
-  <!-- ========== 第1张：总封面 ========== -->
-  <div class="card red-gold cover">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="cover-tag">2 0 2 6 年 度 盛 典</div>
-      <div class="cover-laurel">
-        <svg><use href="#laurel-left"/></svg>
-        <svg class="center-diamond"><use href="#diamond"/></svg>
-        <svg style="transform: scaleX(-1)"><use href="#laurel-left"/></svg>
+  <!-- ========== 第1张：封面 ========== -->
+  <div class="card cover">
+    <div class="cover-content">
+      <div class="cover-top-tag">2 0 2 6 年 度 盛 典</div>
+      <div class="cover-main">
+        <div class="cover-title-zh">
+          <span>一级市场</span>
+          <span>下桌行为大赏</span>
+        </div>
+        <div class="cover-sub">ANNUAL XIAZHUO AWARDS · 投资人赛道 × AI Startup 赛道</div>
+        <div class="cover-tracks">
+          <div class="track-badge-big">
+            <div class="tb-label">TRACK 01</div>
+            <div class="tb-name">投资人赛道</div>
+          </div>
+          <div class="track-badge-big">
+            <div class="tb-label">TRACK 02</div>
+            <div class="tb-name">AI Startup</div>
+          </div>
+        </div>
+        <div class="cover-desc">
+          请自觉对号入座<br>领取您的年度下桌奖
+        </div>
       </div>
-      <div class="cover-title">一级市场<br>下桌行为大赏</div>
-      <div class="cover-subtitle">投资人赛道 × AI Startup 赛道</div>
-      <div class="cover-divider">
-        <span class="line"></span>
-        <svg><use href="#diamond"/></svg>
-        <span class="line"></span>
+      <div class="cover-bottom">
+        <div class="cover-issuer">一级市场观察委员会 联合发布</div>
+        <div class="cover-seal-round">
+          <div class="sr-year">2026</div>
+          <div class="sr-text">下桌组委会</div>
+        </div>
       </div>
-      <div class="cover-desc">
-        请自觉对号入座<br>领取您的年度下桌奖
-      </div>
-      <div class="cover-issuer">— 一级市场观察委员会 —</div>
-      <div class="cover-year">ANNUAL XIAZHUO AWARDS 2026</div>
-      <div class="cover-seal">
-        <div class="seal-year">2026</div>
-        <div class="seal-text">下桌组委会</div>
-      </div>
-      <div class="cover-disclaimer">* 本大赏基于2026年度真实行业观察整理，排名不分先后，如有雷同纯属巧合</div>
     </div>
+    <div class="cover-disclaimer">* 本大赏基于2026年度真实行业观察整理，排名不分先后，如有雷同纯属巧合</div>
   </div>
 
-  <!-- ========== 投资人赛道 ========== -->
-
-  <!-- 第2张：投资人 Top1 -->
-  <div class="card red-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        投资人赛道 · TOP 1
-        <span class="badge-line"></span>
+  <!-- ========== 投资人赛道 Top 1 ========== -->
+  <div class="card investor">
+    <div class="investor-border"></div>
+    <div class="investor-border-inner"></div>
+    <div class="investor-content">
+      <div class="investor-ribbon">
+        <div class="ribbon-track">投资人赛道<span class="top-num">TOP 1</span></div>
+        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
-      <div class="award-icon">
+      <div class="investor-trophy">
         <svg><use href="#trophy-1"/></svg>
       </div>
-      <div class="award-name">年度最佳<br>咖啡馆观察员奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          账上保持着极高的战略定力（全年零出手），但您的行程比创业者还满。每天穿梭于各大精品咖啡馆，用两小时真诚的趋势探讨，虚心汲取团队几个月的调研成果。顺手充实了向上汇报的行业周报，随后低调隐身。一级市场的社交繁荣，全靠您一杯接一杯地撑着。
+      <div class="investor-award-name">年度最佳<br>咖啡馆观察员奖</div>
+      <div class="investor-citation-wrap">
+        <div class="investor-citation">
+          <p>账上保持着极高的战略定力（全年零出手），但您的行程比创业者还满。每天穿梭于各大精品咖啡馆，用两小时真诚的趋势探讨，虚心汲取团队几个月的调研成果。顺手充实了向上汇报的行业周报，随后低调隐身。一级市场的社交繁荣，全靠您一杯接一杯地撑着。</p>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">白嫖认知 · 下桌</div>
-        </div>
+      <div class="investor-verdict">
+        <div class="investor-seal">白嫖认知 · 下桌</div>
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="investor-footer">
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="investor-footer-seal">下桌<br>组委会</div>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
+    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第3张：投资人 Top2 -->
-  <div class="card red-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        投资人赛道 · TOP 2
-        <span class="badge-line"></span>
+  <!-- ========== 投资人赛道 Top 2 ========== -->
+  <div class="card investor">
+    <div class="investor-border"></div>
+    <div class="investor-border-inner"></div>
+    <div class="investor-content">
+      <div class="investor-ribbon">
+        <div class="ribbon-track">投资人赛道<span class="top-num">TOP 2</span></div>
+        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
-      <div class="award-icon">
+      <div class="investor-trophy">
         <svg><use href="#trophy-2"/></svg>
       </div>
-      <div class="award-name">年度最佳<br>巨头生态顾问奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          创业者拆解完垂直痛点与工作流壁垒，您就展现出超越常人的宏观远见。对谈尾声，您从容抛出一句：「既然需求这么刚性，为什么字节和阿里还没下场做？」一句话省去了数周尽调流程，顺便为科技巨头完成了一次义务背书。
+      <div class="investor-award-name">年度最佳<br>巨头生态顾问奖</div>
+      <div class="investor-citation-wrap">
+        <div class="investor-citation">
+          <p>创业者拆解完垂直痛点与工作流壁垒，您就展现出超越常人的宏观远见。对谈尾声，您从容抛出一句：「既然需求这么刚性，为什么字节和阿里还没下场做？」一句话省去了数周尽调流程，顺便为科技巨头完成了一次义务背书。</p>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">大厂复读机 · 下桌</div>
-        </div>
+      <div class="investor-verdict">
+        <div class="investor-seal">大厂复读机 · 下桌</div>
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="investor-footer">
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="investor-footer-seal">下桌<br>组委会</div>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
+    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第4张：投资人 Top3 -->
-  <div class="card red-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        投资人赛道 · TOP 3
-        <span class="badge-line"></span>
+  <!-- ========== 投资人赛道 Top 3 ========== -->
+  <div class="card investor">
+    <div class="investor-border"></div>
+    <div class="investor-border-inner"></div>
+    <div class="investor-content">
+      <div class="investor-ribbon">
+        <div class="ribbon-track">投资人赛道<span class="top-num">TOP 3</span></div>
+        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
-      <div class="award-icon">
+      <div class="investor-trophy">
         <svg><use href="#trophy-3"/></svg>
       </div>
-      <div class="award-name">年度最佳<br>精神股东奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          初聊阶段，您就毫不吝啬赞美之词，甚至爽快签下保密协议，送去充足的情绪价值。随后的半年里，资金按兵不动，关怀从不缺席。每周准时垂询ARR有没有新突破，您用零资金成本完成了最高维度的精神入股。
+      <div class="investor-award-name">年度最佳<br>精神股东奖</div>
+      <div class="investor-citation-wrap">
+        <div class="investor-citation">
+          <p>初聊阶段，您就毫不吝啬赞美之词，甚至爽快签下保密协议，送去充足的情绪价值。随后的半年里，资金按兵不动，关怀从不缺席。每周准时垂询ARR有没有新突破，您用零资金成本完成了最高维度的精神入股。</p>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">一分没打 · 下桌</div>
-        </div>
+      <div class="investor-verdict">
+        <div class="investor-seal">一分没打 · 下桌</div>
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="investor-footer">
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="investor-footer-seal">下桌<br>组委会</div>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
+    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第5张：投资人 Top4 -->
-  <div class="card red-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        投资人赛道 · TOP 4
-        <span class="badge-line"></span>
+  <!-- ========== 投资人赛道 Top 4 ========== -->
+  <div class="card investor">
+    <div class="investor-border"></div>
+    <div class="investor-border-inner"></div>
+    <div class="investor-content">
+      <div class="investor-ribbon">
+        <div class="ribbon-track">投资人赛道<span class="top-num">TOP 4</span></div>
+        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
-      <div class="award-icon">
+      <div class="investor-trophy">
         <svg><use href="#medal-4"/></svg>
       </div>
-      <div class="award-name">年度最佳<br>校友互助天使奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          审视外部项目时，您像公证处一样严谨，对毛利和现金流有着严格的坚守。可面对名校同门或校友带来的同类产品，您立刻展现出纯粹的同袍情谊。冲着这份校友渊源便慷慨打款，把风险投资做成了校友互助家园。
+      <div class="investor-award-name">年度最佳<br>校友互助天使奖</div>
+      <div class="investor-citation-wrap">
+        <div class="investor-citation">
+          <p>审视外部项目时，您像公证处一样严谨，对毛利和现金流有着严格的坚守。可面对名校同门或校友带来的同类产品，您立刻展现出纯粹的同袍情谊。冲着这份校友渊源便慷慨打款，把风险投资做成了校友互助家园。</p>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">只投熟人 · 下桌</div>
-        </div>
+      <div class="investor-verdict">
+        <div class="investor-seal">只投熟人 · 下桌</div>
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="investor-footer">
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="investor-footer-seal">下桌<br>组委会</div>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
+    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第6张：投资人 Top5 -->
-  <div class="card red-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        投资人赛道 · TOP 5
-        <span class="badge-line"></span>
+  <!-- ========== 投资人赛道 Top 5 ========== -->
+  <div class="card investor">
+    <div class="investor-border"></div>
+    <div class="investor-border-inner"></div>
+    <div class="investor-content">
+      <div class="investor-ribbon">
+        <div class="ribbon-track">投资人赛道<span class="top-num">TOP 5</span></div>
+        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
-      <div class="award-icon">
+      <div class="investor-trophy">
         <svg><use href="#medal-5"/></svg>
       </div>
-      <div class="award-name">年度最佳<br>古典互联网传承奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          面对三五个人的大模型研发团队，您依然秉持着移动互联网黄金时代的宝贵经验。认真关切着地推怎么铺、裂变补贴何时启动、获客成本能否压到五毛。您对经典打法的坚守，成功抵御了所有新技术的冲击。
+      <div class="investor-award-name">年度最佳<br>古典互联网传承奖</div>
+      <div class="investor-citation-wrap">
+        <div class="investor-citation">
+          <p>面对三五个人的大模型研发团队，您依然秉持着移动互联网黄金时代的宝贵经验。认真关切着地推怎么铺、裂变补贴何时启动、获客成本能否压到五毛。您对经典打法的坚守，成功抵御了所有新技术的冲击。</p>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">2016打法 · 下桌</div>
-        </div>
+      <div class="investor-verdict">
+        <div class="investor-seal">2016打法 · 下桌</div>
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="investor-footer">
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="investor-footer-seal">下桌<br>组委会</div>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
+    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- ========== AI Startup 赛道 ========== -->
-
-  <!-- 第7张：AI Startup Top1 -->
-  <div class="card black-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        AI Startup 赛道 · TOP 1
-        <span class="badge-line"></span>
-      </div>
-      <div class="award-icon">
-        <svg><use href="#trophy-1"/></svg>
-      </div>
-      <div class="award-name">年度最佳<br>极简架构奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          周五晚上用AI编程工具搭好前端，后台轻巧接入现成接口。周一清晨，一份主打新一代智能原生基础设施的商业计划书便已问世。估值高达千万美金，代码量却保持着克制的极简。最轻薄的交互层，撑起了最丰满的商业叙事。
+  <!-- ========== AI Startup 赛道 Top 1 ========== -->
+  <div class="card ai">
+    <div class="ai-content">
+      <div class="ai-header">
+        <div class="ai-rank-num">01</div>
+        <div class="ai-header-text">
+          <div class="ai-track-en">AI STARTUP TRACK</div>
+          <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">纯套壳 · 下桌</div>
-        </div>
+      <div class="ai-award-name">
+        <span class="ai-label">CATEGORY</span>
+        年度最佳<br>极简架构奖
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="ai-citation">
+        <p>周五晚上用AI编程工具搭好前端，后台轻巧接入现成接口。周一清晨，一份主打新一代智能原生基础设施的商业计划书便已问世。估值高达千万美金，代码量却保持着克制的极简。最轻薄的交互层，撑起了最丰满的商业叙事。</p>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+      <div class="ai-verdict">
+        <div class="ai-verdict-tag">纯套壳 · 下桌</div>
+      </div>
+      <div class="ai-footer">
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="ai-footer-badge">XIAZHUO 2026</div>
+      </div>
     </div>
+    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第8张：AI Startup Top2 -->
-  <div class="card black-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        AI Startup 赛道 · TOP 2
-        <span class="badge-line"></span>
-      </div>
-      <div class="award-icon">
-        <svg><use href="#trophy-2"/></svg>
-      </div>
-      <div class="award-name">年度最佳<br>外部生态共生奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          面对产品性能波动与流程中断，您面带微笑，从容给出同一个方案：「等下一代基座模型发布就好了。」您把整家企业的护城河，大度地托付给外部研发团队的迭代进度，展现了罕见的行业互信。
+  <!-- ========== AI Startup 赛道 Top 2 ========== -->
+  <div class="card ai">
+    <div class="ai-content">
+      <div class="ai-header">
+        <div class="ai-rank-num">02</div>
+        <div class="ai-header-text">
+          <div class="ai-track-en">AI STARTUP TRACK</div>
+          <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">战略不独立 · 下桌</div>
-        </div>
+      <div class="ai-award-name">
+        <span class="ai-label">CATEGORY</span>
+        年度最佳<br>外部生态共生奖
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="ai-citation">
+        <p>面对产品性能波动与流程中断，您面带微笑，从容给出同一个方案：「等下一代基座模型发布就好了。」您把整家企业的护城河，大度地托付给外部研发团队的迭代进度，展现了罕见的行业互信。</p>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+      <div class="ai-verdict">
+        <div class="ai-verdict-tag">战略不独立 · 下桌</div>
+      </div>
+      <div class="ai-footer">
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="ai-footer-badge">XIAZHUO 2026</div>
+      </div>
     </div>
+    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第9张：AI Startup Top3 -->
-  <div class="card black-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        AI Startup 赛道 · TOP 3
-        <span class="badge-line"></span>
-      </div>
-      <div class="award-icon">
-        <svg><use href="#trophy-3"/></svg>
-      </div>
-      <div class="award-name">年度最佳<br>人机协同美学奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          宣传Demo里的产品丝滑流畅，直接拉满市场期待。公测后台那几十位通宵手工补位的运营人员，则安静地诠释了人工也是一种智能。前台剪辑与后台人力配合得天衣无缝，虚实之间自成一种艺术平衡。
+  <!-- ========== AI Startup 赛道 Top 3 ========== -->
+  <div class="card ai">
+    <div class="ai-content">
+      <div class="ai-header">
+        <div class="ai-rank-num">03</div>
+        <div class="ai-header-text">
+          <div class="ai-track-en">AI STARTUP TRACK</div>
+          <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">不本质纯骗 · 下桌</div>
-        </div>
+      <div class="ai-award-name">
+        <span class="ai-label">CATEGORY</span>
+        年度最佳<br>人机协同美学奖
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="ai-citation">
+        <p>宣传Demo里的产品丝滑流畅，直接拉满市场期待。公测后台那几十位通宵手工补位的运营人员，则安静地诠释了人工也是一种智能。前台剪辑与后台人力配合得天衣无缝，虚实之间自成一种艺术平衡。</p>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+      <div class="ai-verdict">
+        <div class="ai-verdict-tag">不本质纯骗 · 下桌</div>
+      </div>
+      <div class="ai-footer">
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="ai-footer-badge">XIAZHUO 2026</div>
+      </div>
     </div>
+    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第10张：AI Startup Top4 -->
-  <div class="card black-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        AI Startup 赛道 · TOP 4
-        <span class="badge-line"></span>
-      </div>
-      <div class="award-icon">
-        <svg><use href="#medal-4"/></svg>
-      </div>
-      <div class="award-name">年度最佳<br>普惠算力奉献奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          为了让体验用户提前享受算力红利，您宁愿让每月Token账单数倍于营收，也要大方赠送免费额度。面对企业大单，您不惜派驻几十名工程师现场量身定制。转头在报表上却低调记为纯血SaaS收入。抛开利润不谈，您的增长曲线堪称完美。
+  <!-- ========== AI Startup 赛道 Top 4 ========== -->
+  <div class="card ai">
+    <div class="ai-content">
+      <div class="ai-header">
+        <div class="ai-rank-num">04</div>
+        <div class="ai-header-text">
+          <div class="ai-track-en">AI STARTUP TRACK</div>
+          <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">假SaaS · 下桌</div>
-        </div>
+      <div class="ai-award-name">
+        <span class="ai-label">CATEGORY</span>
+        年度最佳<br>普惠算力奉献奖
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="ai-citation">
+        <p>为了让体验用户提前享受算力红利，您宁愿让每月Token账单数倍于营收，也要大方赠送免费额度。面对企业大单，您不惜派驻几十名工程师现场量身定制。转头在报表上却低调记为纯血SaaS收入。抛开利润不谈，您的增长曲线堪称完美。</p>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+      <div class="ai-verdict">
+        <div class="ai-verdict-tag">假SaaS · 下桌</div>
+      </div>
+      <div class="ai-footer">
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="ai-footer-badge">XIAZHUO 2026</div>
+      </div>
     </div>
+    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
-  <!-- 第11张：AI Startup Top5 -->
-  <div class="card black-gold award-card">
-    <div class="border-corner tl"></div>
-    <div class="border-corner tr"></div>
-    <div class="border-corner bl"></div>
-    <div class="border-corner br"></div>
-    <div class="border-inner"></div>
-    <div class="content">
-      <div class="track-badge">
-        <span class="badge-line"></span>
-        AI Startup 赛道 · TOP 5
-        <span class="badge-line"></span>
-      </div>
-      <div class="award-icon">
-        <svg><use href="#medal-5"/></svg>
-      </div>
-      <div class="award-name">年度最佳<br>圆桌外交官奖</div>
-      <div class="award-citation">
-        <div class="citation-text">
-          核心系统的版本号已大半年保持平稳，全球科技峰会的圆桌前却永远有您活跃的身影。朋友圈九宫格全是大佬合影，席间畅谈的尽是AGI与人类文明范式。在产品之外的所有维度，您都已然站在行业高处。
+  <!-- ========== AI Startup 赛道 Top 5 ========== -->
+  <div class="card ai">
+    <div class="ai-content">
+      <div class="ai-header">
+        <div class="ai-rank-num">05</div>
+        <div class="ai-header-text">
+          <div class="ai-track-en">AI STARTUP TRACK</div>
+          <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
-      <div class="verdict">
-        <div class="verdict-box">
-          <div class="verdict-text">峰会气氛组 · 下桌</div>
-        </div>
+      <div class="ai-award-name">
+        <span class="ai-label">CATEGORY</span>
+        年度最佳<br>圆桌外交官奖
       </div>
-      <div class="card-footer">
-        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
-        <div class="footer-seal">下桌<br>组委会</div>
+      <div class="ai-citation">
+        <p>核心系统的版本号已大半年保持平稳，全球科技峰会的圆桌前却永远有您活跃的身影。朋友圈九宫格全是大佬合影，席间畅谈的尽是AGI与人类文明范式。在产品之外的所有维度，您都已然站在行业高处。</p>
       </div>
-      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+      <div class="ai-verdict">
+        <div class="ai-verdict-tag">峰会气氛组 · 下桌</div>
+      </div>
+      <div class="ai-footer">
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
+        <div class="ai-footer-badge">XIAZHUO 2026</div>
+      </div>
     </div>
+    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
   </div>
 
 </body>
