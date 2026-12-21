@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026一级市场下桌行为大赏</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #2a0a0a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+  }
+
+  /* 通用卡片 3:4 竖图 */
+  .card {
+    width: 1080px;
+    height: 1440px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #8b0000 0%, #6b0000 35%, #5c0000 65%, #4a0000 100%);
+  }
+
+  /* 背景祥云纹理 */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 215, 0, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* 装饰边框 */
+  .border-inner {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .border-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #ffd700;
+    z-index: 3;
+  }
+  .border-corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+  .border-corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+  .border-corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+  .border-corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    padding: 80px 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ========== 封面 ========== */
+  .cover .content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cover-tag {
+    color: rgba(255, 215, 0, 0.7);
+    font-size: 18px;
+    letter-spacing: 8px;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .cover-laurel {
+    font-size: 32px;
+    color: #ffd700;
+    letter-spacing: 10px;
+    margin-bottom: 30px;
+  }
+
+  .cover-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 76px;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.15);
+    letter-spacing: 8px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+  }
+
+  .cover-subtitle {
+    color: rgba(255, 215, 0, 0.75);
+    font-size: 22px;
+    letter-spacing: 6px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .cover-divider .line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+  }
+  .cover-divider .diamond { color: #ffd700; font-size: 16px; }
+
+  .cover-desc {
+    color: #ffe4b5;
+    font-size: 20px;
+    letter-spacing: 4px;
+    line-height: 2;
+    margin-bottom: 60px;
+  }
+
+  .cover-issuer {
+    color: rgba(255, 215, 0, 0.55);
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+  }
+
+  .cover-year {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    color: rgba(255, 215, 0, 0.4);
+    letter-spacing: 6px;
+  }
+
+  .cover-seal {
+    position: absolute;
+    bottom: 100px;
+    right: 80px;
+    width: 120px;
+    height: 120px;
+    border: 2px solid #ffd700;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transform: rotate(-12deg);
+    opacity: 0.5;
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.6;
+  }
+
+  .cover-disclaimer {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 215, 0, 0.3);
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  /* ========== 单奖卡片 ========== */
+  .award-card .content {
+    padding: 70px 55px;
+  }
+
+  .track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    color: #ffd700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    align-self: flex-start;
+    background: rgba(255, 215, 0, 0.05);
+  }
+
+  .award-top {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .award-rank {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    color: rgba(255, 215, 0, 0.65);
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+  }
+
+  .laurel-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+  .laurel-row .laurel {
+    font-size: 28px;
+    color: #ffd700;
+  }
+  .laurel-row .trophy-big {
+    font-size: 52px;
+  }
+
+  .award-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 46px;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 2px 8px rgba(255, 215, 0, 0.25);
+    letter-spacing: 4px;
+    line-height: 1.3;
+  }
+
+  .congrats {
+    text-align: center;
+    color: rgba(255, 215, 0, 0.6);
+    font-size: 16px;
+    letter-spacing: 6px;
+    margin-bottom: 50px;
+  }
+
+  .award-citation {
+    flex: 1;
+    padding: 40px 30px;
+    border-top: 1px solid rgba(255, 215, 0, 0.18);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  }
+
+  .citation-label {
+    color: rgba(255, 215, 0, 0.55);
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .citation-text {
+    color: #ffe4b5;
+    font-size: 20px;
+    line-height: 2;
+    letter-spacing: 1px;
+    text-align: justify;
+  }
+
+  .verdict {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .verdict-box {
+    display: inline-block;
+    padding: 14px 45px;
+    background: #ffd700;
+    border-radius: 2px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  }
+
+  .verdict-text {
+    font-family: 'Noto Serif SC', serif;
+    color: #8b0000;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 8px;
+  }
+
+  .card-footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-issuer {
+    color: rgba(255, 215, 0, 0.45);
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .footer-seal {
+    width: 80px;
+    height: 80px;
+    border: 1.5px solid #ffd700;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffd700;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: rotate(-10deg);
+    opacity: 0.5;
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .card-disclaimer {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 215, 0, 0.25);
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 第1张：总封面 -->
+  <div class="card cover">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="cover-tag">2 0 2 6 年 度 盛 典</div>
+      <div class="cover-laurel">❖ ❖ ❖</div>
+      <div class="cover-title">一级市场<br>下桌行为大赏</div>
+      <div class="cover-subtitle">投资人赛道 × AI Startup 赛道</div>
+      <div class="cover-divider">
+        <span class="line"></span>
+        <span class="diamond">◆</span>
+        <span class="line"></span>
+      </div>
+      <div class="cover-desc">
+        请自觉对号入座<br>领取您的年度下桌奖
+      </div>
+      <div class="cover-issuer">— 一级市场观察委员会 —</div>
+      <div class="cover-year">ANNUAL XIAZHUO AWARDS 2026</div>
+      <div class="cover-seal">下桌组<br>委会章</div>
+      <div class="cover-disclaimer">* 本大赏基于2026年度真实行业观察整理，排名不分先后，如有雷同纯属巧合</div>
+    </div>
+  </div>
+
+  <!-- 第2张：投资人 Top1 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🏛️ 投资人赛道 · TOP 1</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🏆</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>咖啡馆观察员奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          账上保持着极高的战略定力（全年零出手），但您的行程比创业者还满。每天穿梭于各大精品咖啡馆，用两小时真诚的趋势探讨，虚心汲取团队几个月的调研成果。顺手充实了向上汇报的行业周报，随后低调隐身。一级市场的社交繁荣，全靠您一杯接一杯地撑着。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">白嫖认知 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第3张：投资人 Top2 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🏛️ 投资人赛道 · TOP 2</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🥈</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>巨头生态顾问奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          创业者拆解完垂直痛点与工作流壁垒，您就展现出超越常人的宏观远见。对谈尾声，您从容抛出一句：「既然需求这么刚性，为什么大厂还没下场做？」一句话省去了数周尽调流程，顺便为科技巨头完成了一次义务背书。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">大厂复读机 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第4张：投资人 Top3 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🏛️ 投资人赛道 · TOP 3</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🥉</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>精神股东奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          初聊阶段，您就毫不吝啬赞美之词，甚至爽快签下保密协议，送去充足的情绪价值。随后的半年里，资金按兵不动，关怀从不缺席。每周准时垂询ARR有没有新突破，您用零资金成本完成了最高维度的精神入股。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">一分没打 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第5张：投资人 Top4 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🏛️ 投资人赛道 · TOP 4</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🎖️</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>校友互助天使奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          审视外部项目时，您像公证处一样严谨，对毛利和现金流有着严格的坚守。可面对名校同门或校友带来的同类产品，您立刻展现出纯粹的同袍情谊。冲着这份校友渊源便慷慨打款，把风险投资做成了校友互助家园。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">只投熟人 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第6张：投资人 Top5 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🏛️ 投资人赛道 · TOP 5</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">📜</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>古典互联网传承奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          面对三五个人的大模型研发团队，您依然秉持着移动互联网黄金时代的宝贵经验。认真关切着地推怎么铺、裂变补贴何时启动、获客成本能否压到五毛。您对经典打法的坚守，成功抵御了所有新技术的冲击。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">2016打法 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第7张：AI Startup Top1 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🚀 AI Startup 赛道 · TOP 1</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🏆</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>极简架构奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          周五晚上用AI编程工具搭好前端，后台轻巧接入现成接口。周一清晨，一份主打新一代智能原生基础设施的商业计划书便已问世。估值高达千万美金，代码量却保持着克制的极简。最轻薄的交互层，撑起了最丰满的商业叙事。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">纯套壳 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第8张：AI Startup Top2 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🚀 AI Startup 赛道 · TOP 2</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🥈</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>外部生态共生奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          面对产品性能波动与流程中断，您面带微笑，从容给出同一个方案：「等下一代基座模型发布就好了。」您把整家企业的护城河，大度地托付给外部研发团队的迭代进度，展现了罕见的行业互信。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">战略不独立 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第9张：AI Startup Top3 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🚀 AI Startup 赛道 · TOP 3</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🥉</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>人机协同美学奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          宣传Demo里的产品丝滑流畅，直接拉满市场期待。公测后台那几十位通宵手工补位的运营人员，则安静地诠释了人工也是一种智能。前台剪辑与后台人力配合得天衣无缝，虚实之间自成一种艺术平衡。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">不本质纯骗 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第10张：AI Startup Top4 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🚀 AI Startup 赛道 · TOP 4</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">🎖️</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>普惠算力奉献奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          为了让体验用户提前享受算力红利，您宁愿让每月Token账单数倍于营收，也要大方赠送免费额度。面对企业大单，您不惜派驻几十名工程师现场量身定制。转头在报表上却低调记为纯血SaaS收入。抛开利润不谈，您的增长曲线堪称完美。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">假SaaS · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+  <!-- 第11张：AI Startup Top5 -->
+  <div class="card award-card">
+    <div class="border-corner tl"></div>
+    <div class="border-corner tr"></div>
+    <div class="border-corner bl"></div>
+    <div class="border-corner br"></div>
+    <div class="border-inner"></div>
+    <div class="content">
+      <div class="track-badge">🚀 AI Startup 赛道 · TOP 5</div>
+      <div class="award-top">
+        <div class="laurel-row">
+          <span class="laurel">❖</span>
+          <span class="trophy-big">📜</span>
+          <span class="laurel">❖</span>
+        </div>
+        <div class="award-name">年度最佳<br>圆桌外交官奖</div>
+      </div>
+      <div class="congrats">— 热 烈 祝 贺 —</div>
+      <div class="award-citation">
+        <div class="citation-label">颁 奖 词</div>
+        <div class="citation-text">
+          核心系统的版本号已大半年保持平稳，全球科技峰会的圆桌前却永远有您活跃的身影。朋友圈九宫格全是大佬合影，席间畅谈的尽是AGI与人类文明范式。在产品之外的所有维度，您都已然站在行业高处。
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-box">
+          <div class="verdict-text">峰会气氛组 · 下桌</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-issuer">一级市场观察委员会 · 颁发</div>
+        <div class="footer-seal">下桌<br>组委会</div>
+      </div>
+      <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+    </div>
+  </div>
+
+</body>
+</html>
