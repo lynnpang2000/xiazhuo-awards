@@ -365,26 +365,24 @@
 
   /* 底部 */
   .investor-footer {
-    padding: 0 calc(var(--w) * 0.08);
+    padding: 0 calc(var(--w) * 0.08) calc(var(--w) * 0.045);
     text-align: center;
-    margin-bottom: calc(var(--w) * 0.008);
   }
   .investor-footer-text {
     color: rgba(255, 236, 201, 0.6);
     font-size: calc(var(--w) * 0.016);
     letter-spacing: calc(var(--w) * 0.006);
     font-family: 'Noto Serif SC', serif;
+    margin-bottom: calc(var(--w) * 0.015);
+    display: block;
   }
 
   .card-disclaimer-investor {
-    position: absolute;
-    bottom: calc(var(--w) * 0.035);
-    left: 0; right: 0;
-    text-align: center;
     color: rgba(255, 236, 201, 0.4);
     font-size: calc(var(--w) * 0.012);
     letter-spacing: calc(var(--w) * 0.002);
-    z-index: 4;
+    display: block;
+    position: static;
   }
 
   /* ================================================ */
@@ -515,26 +513,24 @@
   .ai-footer {
     margin-top: calc(var(--w) * 0.035);
     text-align: center;
-    padding-top: calc(var(--w) * 0.02);
+    padding: calc(var(--w) * 0.02) calc(var(--w) * 0.08) calc(var(--w) * 0.045);
     border-top: 1px solid rgba(212, 175, 55, 0.1);
-    margin-bottom: calc(var(--w) * 0.008);
   }
   .ai-footer-text {
     color: rgba(208, 216, 232, 0.55);
     font-size: calc(var(--w) * 0.015);
     letter-spacing: calc(var(--w) * 0.006);
     font-weight: 400;
+    margin-bottom: calc(var(--w) * 0.015);
+    display: block;
   }
 
   .card-disclaimer-ai {
-    position: absolute;
-    bottom: calc(var(--w) * 0.035);
-    left: 0; right: 0;
-    text-align: center;
     color: rgba(208, 216, 232, 0.38);
     font-size: calc(var(--w) * 0.012);
     letter-spacing: calc(var(--w) * 0.002);
-    z-index: 4;
+    display: block;
+    position: static;
   }
 </style>
 </head>
@@ -628,10 +624,7 @@
         <div class="investor-seal">白嫖认知 · 下桌</div>
       </div>
       <div class="investor-footer">
-        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== 投资人赛道 Top 2 ========== -->
@@ -655,10 +648,7 @@
         <div class="investor-seal">大厂复读机 · 下桌</div>
       </div>
       <div class="investor-footer">
-        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== 投资人赛道 Top 3 ========== -->
@@ -682,10 +672,7 @@
         <div class="investor-seal">一分没打 · 下桌</div>
       </div>
       <div class="investor-footer">
-        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== 投资人赛道 Top 4 ========== -->
@@ -709,10 +696,7 @@
         <div class="investor-seal">只投熟人 · 下桌</div>
       </div>
       <div class="investor-footer">
-        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== 投资人赛道 Top 5 ========== -->
@@ -736,10 +720,7 @@
         <div class="investor-seal">2016打法 · 下桌</div>
       </div>
       <div class="investor-footer">
-        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="investor-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-investor">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== AI Startup 赛道 Top 1 ========== -->
@@ -758,10 +739,7 @@
         <div class="ai-verdict-tag">纯套壳 · 下桌</div>
       </div>
       <div class="ai-footer">
-        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== AI Startup 赛道 Top 2 ========== -->
@@ -780,10 +758,7 @@
         <div class="ai-verdict-tag">战略不独立 · 下桌</div>
       </div>
       <div class="ai-footer">
-        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== AI Startup 赛道 Top 3 ========== -->
@@ -802,10 +777,7 @@
         <div class="ai-verdict-tag">不本质纯骗 · 下桌</div>
       </div>
       <div class="ai-footer">
-        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== AI Startup 赛道 Top 4 ========== -->
@@ -824,10 +796,7 @@
         <div class="ai-verdict-tag">假SaaS · 下桌</div>
       </div>
       <div class="ai-footer">
-        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
   <!-- ========== AI Startup 赛道 Top 5 ========== -->
@@ -846,10 +815,7 @@
         <div class="ai-verdict-tag">峰会气氛组 · 下桌</div>
       </div>
       <div class="ai-footer">
-        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div>
-      </div>
-    </div>
-    <div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
+        <div class="ai-footer-text">一级市场观察委员会 · 颁发</div><div class="card-disclaimer-ai">* 本奖项纯属虚构，如有雷同那一定是你老板</div></div></div>
   </div>
 
 </body>
