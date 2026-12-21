@@ -191,42 +191,46 @@
   }
 
   .track-badge {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: calc(var(--w) * 0.01);
-    padding: calc(var(--w) * 0.008) calc(var(--w) * 0.022);
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    color: #ffd700;
-    font-size: calc(var(--w) * 0.02);
-    letter-spacing: calc(var(--w) * 0.004);
-    margin-bottom: calc(var(--w) * 0.04);
-    align-self: flex-start;
-    background: rgba(255, 215, 0, 0.05);
+    justify-content: center;
+    gap: calc(var(--w) * 0.012);
+    padding: calc(var(--w) * 0.012) calc(var(--w) * 0.03);
+    border: none;
+    color: #8b0000;
+    font-size: calc(var(--w) * 0.028);
+    font-weight: 700;
+    letter-spacing: calc(var(--w) * 0.005);
+    margin-bottom: calc(var(--w) * 0.03);
+    background: #ffd700;
+    border-radius: 2px;
+    align-self: center;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
   }
 
   .award-top {
     text-align: center;
-    margin-bottom: calc(var(--w) * 0.04);
+    margin-bottom: calc(var(--w) * 0.025);
   }
 
   .laurel-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--w) * 0.025);
-    margin-bottom: calc(var(--w) * 0.025);
+    gap: calc(var(--w) * 0.02);
+    margin-bottom: calc(var(--w) * 0.018);
   }
   .laurel-row .laurel {
-    font-size: calc(var(--w) * 0.035);
+    font-size: calc(var(--w) * 0.03);
     color: #ffd700;
   }
   .laurel-row .trophy-big {
-    font-size: calc(var(--w) * 0.07);
+    font-size: calc(var(--w) * 0.065);
   }
 
   .award-name {
     font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.05);
+    font-size: calc(var(--w) * 0.052);
     font-weight: 900;
     color: #ffd700;
     text-shadow: 0 2px 8px rgba(255, 215, 0, 0.25);
@@ -239,12 +243,12 @@
     color: rgba(255, 215, 0, 0.6);
     font-size: calc(var(--w) * 0.02);
     letter-spacing: calc(var(--w) * 0.008);
-    margin-bottom: calc(var(--w) * 0.04);
+    margin-bottom: calc(var(--w) * 0.025);
   }
 
   .award-citation {
     flex: 1;
-    padding: calc(var(--w) * 0.035) calc(var(--w) * 0.03);
+    padding: calc(var(--w) * 0.028) calc(var(--w) * 0.025);
     border-top: 1px solid rgba(255, 215, 0, 0.18);
     border-bottom: 1px solid rgba(255, 215, 0, 0.18);
     display: flex;
@@ -253,22 +257,23 @@
   }
 
   .citation-label {
-    color: rgba(255, 215, 0, 0.55);
-    font-size: calc(var(--w) * 0.018);
+    color: rgba(255, 215, 0, 0.6);
+    font-size: calc(var(--w) * 0.02);
     letter-spacing: calc(var(--w) * 0.006);
-    margin-bottom: calc(var(--w) * 0.02);
+    margin-bottom: calc(var(--w) * 0.015);
     text-align: center;
+    font-weight: 500;
   }
 
   .citation-text {
     color: #ffe4b5;
-    font-size: calc(var(--w) * 0.026);
-    line-height: 1.9;
+    font-size: calc(var(--w) * 0.03);
+    line-height: 1.85;
     letter-spacing: calc(var(--w) * 0.001);
   }
 
   .verdict {
-    margin-top: calc(var(--w) * 0.035);
+    margin-top: calc(var(--w) * 0.025);
     text-align: center;
   }
 
