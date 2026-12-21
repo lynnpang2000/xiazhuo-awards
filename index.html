@@ -16,15 +16,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 40px;
-    padding: 40px 0;
+    gap: 0;
+    padding: 0;
+  }
+
+  .card-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
   }
 
   /* 通用卡片 3:4 竖图 */
   .card {
     width: 1080px;
     height: 1440px;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
     overflow: hidden;
     background: linear-gradient(180deg, #8b0000 0%, #6b0000 35%, #5c0000 65%, #4a0000 100%);
   }
@@ -734,6 +745,33 @@
       <div class="card-disclaimer">* 本奖项纯属虚构，如有雷同那一定是你老板</div>
     </div>
   </div>
+
+  <script>
+    function wrapCards() {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'card-wrapper';
+        card.parentNode.insertBefore(wrapper, card);
+        wrapper.appendChild(card);
+      });
+    }
+    function scaleCards() {
+      const wrappers = document.querySelectorAll('.card-wrapper');
+      const vw = window.innerWidth;
+      const scale = Math.min(vw / 1080, 1);
+      wrappers.forEach(wrapper => {
+        const card = wrapper.querySelector('.card');
+        card.style.transform = 'scale(' + scale + ')';
+        wrapper.style.height = (1440 * scale) + 'px';
+      });
+    }
+    window.addEventListener('load', function() {
+      wrapCards();
+      scaleCards();
+    });
+    window.addEventListener('resize', scaleCards);
+  </script>
 
 </body>
 </html>
