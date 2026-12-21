@@ -365,20 +365,21 @@
 
   /* 底部 */
   .investor-footer {
-    padding: 0 calc(var(--w) * 0.08) calc(var(--w) * 0.06);
+    padding: 0 calc(var(--w) * 0.08) calc(var(--w) * 0.015);
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
   }
   .investor-footer-text {
     color: rgba(255, 236, 201, 0.7);
-    font-size: calc(var(--w) * 0.02);
+    font-size: calc(var(--w) * 0.018);
     letter-spacing: calc(var(--w) * 0.004);
     font-family: 'Noto Serif SC', serif;
+    line-height: 1.4;
   }
   .investor-footer-seal {
-    width: calc(var(--w) * 0.1);
-    height: calc(var(--w) * 0.1);
+    width: calc(var(--w) * 0.09);
+    height: calc(var(--w) * 0.09);
     border: 1.5px solid var(--gold);
     border-radius: 50%;
     display: flex;
@@ -387,21 +388,22 @@
     justify-content: center;
     color: var(--gold);
     font-family: 'Noto Serif SC', serif;
-    font-size: calc(var(--w) * 0.012);
+    font-size: calc(var(--w) * 0.011);
     font-weight: 700;
     transform: rotate(-8deg);
-    opacity: 0.4;
+    opacity: 0.5;
     line-height: 1.5;
     text-align: center;
+    flex-shrink: 0;
   }
 
   .card-disclaimer-investor {
     position: absolute;
-    bottom: calc(var(--w) * 0.03);
+    bottom: calc(var(--w) * 0.035);
     left: 0; right: 0;
     text-align: center;
     color: rgba(255, 236, 201, 0.5);
-    font-size: calc(var(--w) * 0.015);
+    font-size: calc(var(--w) * 0.013);
     letter-spacing: calc(var(--w) * 0.002);
     z-index: 4;
   }
@@ -532,35 +534,36 @@
 
   /* AI底部 */
   .ai-footer {
-    margin-top: calc(var(--w) * 0.05);
+    margin-top: calc(var(--w) * 0.04);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: calc(var(--w) * 0.03);
+    padding-top: calc(var(--w) * 0.025);
     border-top: 1px solid rgba(212, 175, 55, 0.1);
   }
   .ai-footer-text {
-    color: rgba(208, 216, 232, 0.7);
-    font-size: calc(var(--w) * 0.018);
+    color: rgba(208, 216, 232, 0.65);
+    font-size: calc(var(--w) * 0.016);
     letter-spacing: calc(var(--w) * 0.005);
     font-weight: 400;
+    line-height: 1.4;
   }
   .ai-footer-badge {
-    color: rgba(212, 175, 55, 0.5);
-    font-size: calc(var(--w) * 0.014);
+    color: rgba(212, 175, 55, 0.6);
+    font-size: calc(var(--w) * 0.013);
     font-weight: 500;
     letter-spacing: calc(var(--w) * 0.008);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    padding: calc(var(--w) * 0.006) calc(var(--w) * 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: calc(var(--w) * 0.008) calc(var(--w) * 0.022);
   }
 
   .card-disclaimer-ai {
     position: absolute;
-    bottom: calc(var(--w) * 0.03);
+    bottom: calc(var(--w) * 0.035);
     left: 0; right: 0;
     text-align: center;
     color: rgba(208, 216, 232, 0.45);
-    font-size: calc(var(--w) * 0.014);
+    font-size: calc(var(--w) * 0.013);
     letter-spacing: calc(var(--w) * 0.002);
     z-index: 4;
   }
