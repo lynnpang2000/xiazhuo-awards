@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -276,11 +276,7 @@
     margin: 0 calc(var(--w) * 0.015);
   }
   .ribbon-sub {
-    color: rgba(212, 175, 55, 0.5);
-    font-size: calc(var(--w) * 0.016);
-    letter-spacing: calc(var(--w) * 0.01);
-    font-family: 'Noto Serif SC', serif;
-    text-transform: uppercase;
+    display: none;
   }
 
   /* 奖杯区 */
@@ -375,7 +371,7 @@
     align-items: flex-end;
   }
   .investor-footer-text {
-    color: rgba(212, 175, 55, 0.4);
+    color: rgba(212, 175, 55, 0.55);
     font-size: calc(var(--w) * 0.016);
     letter-spacing: calc(var(--w) * 0.004);
     font-family: 'Noto Serif SC', serif;
@@ -404,7 +400,7 @@
     bottom: calc(var(--w) * 0.028);
     left: 0; right: 0;
     text-align: center;
-    color: rgba(212, 175, 55, 0.25);
+    color: rgba(212, 175, 55, 0.4);
     font-size: calc(var(--w) * 0.011);
     letter-spacing: calc(var(--w) * 0.002);
     z-index: 4;
@@ -459,12 +455,7 @@
     padding-bottom: calc(var(--w) * 0.008);
   }
   .ai-track-en {
-    color: rgba(212, 175, 55, 0.4);
-    font-size: calc(var(--w) * 0.015);
-    letter-spacing: calc(var(--w) * 0.015);
-    font-weight: 500;
-    text-transform: uppercase;
-    margin-bottom: calc(var(--w) * 0.008);
+    display: none;
   }
   .ai-track-name {
     color: var(--gold);
@@ -483,13 +474,7 @@
     margin-bottom: calc(var(--w) * 0.05);
   }
   .ai-award-name .ai-label {
-    display: block;
-    color: var(--gold);
-    font-size: calc(var(--w) * 0.022);
-    font-weight: 500;
-    letter-spacing: calc(var(--w) * 0.01);
-    margin-bottom: calc(var(--w) * 0.015);
-    text-transform: uppercase;
+    display: none;
   }
 
   /* 正文 */
@@ -533,7 +518,7 @@
     border-top: 1px solid rgba(212, 175, 55, 0.1);
   }
   .ai-footer-text {
-    color: rgba(212, 175, 55, 0.35);
+    color: rgba(212, 175, 55, 0.5);
     font-size: calc(var(--w) * 0.014);
     letter-spacing: calc(var(--w) * 0.005);
     font-weight: 400;
@@ -552,7 +537,7 @@
     bottom: calc(var(--w) * 0.028);
     left: 0; right: 0;
     text-align: center;
-    color: rgba(212, 175, 55, 0.2);
+    color: rgba(212, 175, 55, 0.35);
     font-size: calc(var(--w) * 0.01);
     letter-spacing: calc(var(--w) * 0.002);
     z-index: 4;
@@ -645,7 +630,6 @@
     <div class="investor-content">
       <div class="investor-ribbon">
         <div class="ribbon-track">投资人赛道<span class="top-num">TOP 1</span></div>
-        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
       <div class="investor-trophy">
         <svg><use href="#trophy-1"/></svg>
@@ -674,7 +658,6 @@
     <div class="investor-content">
       <div class="investor-ribbon">
         <div class="ribbon-track">投资人赛道<span class="top-num">TOP 2</span></div>
-        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
       <div class="investor-trophy">
         <svg><use href="#trophy-2"/></svg>
@@ -703,7 +686,6 @@
     <div class="investor-content">
       <div class="investor-ribbon">
         <div class="ribbon-track">投资人赛道<span class="top-num">TOP 3</span></div>
-        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
       <div class="investor-trophy">
         <svg><use href="#trophy-3"/></svg>
@@ -732,7 +714,6 @@
     <div class="investor-content">
       <div class="investor-ribbon">
         <div class="ribbon-track">投资人赛道<span class="top-num">TOP 4</span></div>
-        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
       <div class="investor-trophy">
         <svg><use href="#medal-4"/></svg>
@@ -761,7 +742,6 @@
     <div class="investor-content">
       <div class="investor-ribbon">
         <div class="ribbon-track">投资人赛道<span class="top-num">TOP 5</span></div>
-        <div class="ribbon-sub">INVESTOR TRACK</div>
       </div>
       <div class="investor-trophy">
         <svg><use href="#medal-5"/></svg>
@@ -789,12 +769,10 @@
       <div class="ai-header">
         <div class="ai-rank-num">01</div>
         <div class="ai-header-text">
-          <div class="ai-track-en">AI STARTUP TRACK</div>
           <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
       <div class="ai-award-name">
-        <span class="ai-label">CATEGORY</span>
         年度最佳<br>极简架构奖
       </div>
       <div class="ai-citation">
@@ -817,12 +795,10 @@
       <div class="ai-header">
         <div class="ai-rank-num">02</div>
         <div class="ai-header-text">
-          <div class="ai-track-en">AI STARTUP TRACK</div>
           <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
       <div class="ai-award-name">
-        <span class="ai-label">CATEGORY</span>
         年度最佳<br>外部生态共生奖
       </div>
       <div class="ai-citation">
@@ -845,12 +821,10 @@
       <div class="ai-header">
         <div class="ai-rank-num">03</div>
         <div class="ai-header-text">
-          <div class="ai-track-en">AI STARTUP TRACK</div>
           <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
       <div class="ai-award-name">
-        <span class="ai-label">CATEGORY</span>
         年度最佳<br>人机协同美学奖
       </div>
       <div class="ai-citation">
@@ -873,12 +847,10 @@
       <div class="ai-header">
         <div class="ai-rank-num">04</div>
         <div class="ai-header-text">
-          <div class="ai-track-en">AI STARTUP TRACK</div>
           <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
       <div class="ai-award-name">
-        <span class="ai-label">CATEGORY</span>
         年度最佳<br>普惠算力奉献奖
       </div>
       <div class="ai-citation">
@@ -901,12 +873,10 @@
       <div class="ai-header">
         <div class="ai-rank-num">05</div>
         <div class="ai-header-text">
-          <div class="ai-track-en">AI STARTUP TRACK</div>
           <div class="ai-track-name">AI Startup 赛道</div>
         </div>
       </div>
       <div class="ai-award-name">
-        <span class="ai-label">CATEGORY</span>
         年度最佳<br>圆桌外交官奖
       </div>
       <div class="ai-citation">
